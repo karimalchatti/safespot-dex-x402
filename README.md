@@ -40,3 +40,8 @@ async def fetch_safe_pools():
 
 asyncio.run(fetch_safe_pools())
 ```
+
+## Multi-Tier Paid Endpoints (Base Mainnet USDC)
+- `GET /v1/spot/safe-pools` ($0.005 USDC): Rug-filtered Base & Solana liquidity pools.
+- `GET /v1/spot/alpha-movers` ($0.015 USDC): High-velocity breakout pools ranked by volume/liquidity.
+- `GET /v1/spot/token-audit?address=0x...` ($0.025 USDC): On-demand Base ERC-20 GoPlus security audit.
