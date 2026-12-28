@@ -1,0 +1,29 @@
+name: CI — Lint Helm Chart & Validate Python Client
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Syntax-check Python SDK & MCP server
+        run: python -m py_compile client_example.py mcp_server.py
+
+      - name: Install Helm & lint chart
+        uses: azure/setup-helm@v4
+      - name: Run helm lint & template render
+        run: |
+          helm lint ./chart
+          helm template spot-dex-feed ./chart -n vending > /dev/null

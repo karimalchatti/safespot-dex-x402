@@ -1,0 +1,27 @@
+replicaCount: 1
+image:
+  repository: localhost/spot-dex-feed
+  tag: "v1.9"
+  pullPolicy: Never
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+resources:
+  worker:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+  api:
+    requests:
+      cpu: 50m
+      memory: 96Mi
+    limits:
+      cpu: 300m
+      memory: 192Mi
+networkPolicy:
+  enabled: true
+  lanCidrBlock: 192.168.0.0/16
