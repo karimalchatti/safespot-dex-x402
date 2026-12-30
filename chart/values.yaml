@@ -1,7 +1,7 @@
 replicaCount: 1
 image:
   repository: ghcr.io/karimalchatti/safespot-dex-feed
-  tag: "v2.6.2"
+  tag: "1ad1ba9ecf566f2f314a999546c5705a20f2ed29"
   pullPolicy: Always
 service:
   type: ClusterIP
