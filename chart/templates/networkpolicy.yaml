@@ -14,7 +14,7 @@ spec:
   ingress:
     - ports:
         - protocol: TCP
-          port: {{ .Values.service.targetPort }}
+          port: 8000
   egress:
     - to:
         - namespaceSelector: {}
